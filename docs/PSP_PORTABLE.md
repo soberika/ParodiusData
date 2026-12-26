@@ -1,7 +1,7 @@
 # Parodius Portable (PSP) und Paro Wars (PlayStation)
 
 Stand 26.12.2026. Untersucht wurden Parodius Portable (Japan, ULJM05220, Version 1.02)
-und Paro Wars (Japan, SLPM-86016). Beide Spiele wurden nur gelesen, nicht gestartet.
+und Paro Wars (Japan, SLPM-86016). Zuerst wurden nur die Dateien gelesen, Parodius Portable lief danach auch als PC-Programm.
 
 - ohne Zusatz: steht so in den Dateien
 - **(gedeutet)**: aus Aufbau und Zahlen geschlossen, nicht im laufenden Spiel geprüft
@@ -13,6 +13,28 @@ und Paro Wars (Japan, SLPM-86016). Beide Spiele wurden nur gelesen, nicht gestar
 - Der Code ist für die PSP übersetzt. Teil 2 bis 5 sind eigene PSP-Programme, keine nachgeahmte Konsole **(gedeutet)**.
 - Teil 2 bis 5 haben Ereignislisten nach Scrollstelle, wie das SNES-Spiel. Das Prinzip für den Level-Editor passt also zur ganzen Reihe.
 - Die Grafik von Jikkyou liegt unkomprimiert und ist lesbar.
+
+## Geprüft im laufenden Spiel (26.12.2026, abends)
+
+Seit dem PC-Programm ([PSP_PC.md](PSP_PC.md)) lässt sich einiges prüfen. Diese Punkte gehen vor, wo unten **(gedeutet)** steht.
+
+- **Kaum gemeinsamer Code:** Von je 490 bis 1709 längeren Funktionen sind höchstens 38 zwischen zwei Spielen gleich (ab 12 Befehlen, Adressen ausgeblendet).
+  In allen vier Spielen 2 bis 5 sind es 15. Gemeinsam ist die Hülle `BOOT.BIN`: Alle fünf Spiele rufen dieselben 90 Dienste auf, die Tasten liest nur sie.
+- **MSX-Spiel:** keine Spur eines nachgeahmten MSX. Kein ROM-Kopf, keine Sprungtabelle über 35 Einträge (ein Z80-Nachahmer bräuchte meist 256). Es gilt als umgeschrieben, bewiesen ist das nicht.
+- **Speicher je Spiel** (Code, Daten, Arbeitsspeicher): MSX 9,1 MB, Parodius! 6,4, Jikkyou 15,2, Gokujou 11,7, Sexy 13,1. Alle liegen ab `08A8D700`.
+- **Gegnerlisten sind echt.** Tabellen mit Zeigern darauf, Stelle in der `_rel.bin`:
+
+| Spiel | Tabelle | Teillisten | Einträge |
+|---|---|---|---|
+| Parodius! | `4C688` | 10 | 2.301 |
+| Jikkyou | `1149B0` | 10 | 3.175 |
+| Gokujou | `2478A0` | 38 | rund 2.300 |
+| Sexy | `416478` | etwa 50, Ende der Tabelle nicht geklärt | rund 2.400 |
+
+  Probe an einer Kopie: alle Zeitpunkte um `100` nach hinten. In allen vier Spielen kamen die ersten Gegner später, sonst lief das Level weiter.
+  Nur der Levelanfang wurde angesehen. Typen und Positionen wurden nicht mit Erfolg geändert.
+- **Zwei Spieler:** "2P START" in Gokujou und Sexy startet ein Spiel allein mit dem Schiff von Spieler 2. Im Vorführlauf von Gokujou fliegen beide Schiffe gleichzeitig,
+  der Code dafür ist also noch da. Ob er sich im Spiel einschalten lässt, ist nicht geprüft.
 
 ## Programmteile
 
