@@ -8,8 +8,9 @@ Stand 25.12.2026. Gelesen im Code (`tools/disasm.py`) und an 74 Speicherabbilder
 Leiste und Leben von Spieler 2 sind gruen (`kTone` in `two_players_view.c`). Schiff und Schuesse sind es nur, wenn beide dieselbe Figur haben,
 sonst behalten sie die Originalfarben. Der Weg "Tauschen" (siehe unten) hat funktioniert.
 
-- Steuerung: zwei Controller, oder ein Controller fuer Spieler 1 und die Tastatur fuer Spieler 2 (`two_players_input.c`).
-  Der zuerst verbundene ist Spieler 1. Faellt einer im Spiel aus, bekommt er seinen Platz beim Verbinden zurueck, bis dahin gilt fuer ihn die Tastatur.
+- Steuerung: zwei Controller, oder Tastatur und Controller (`two_players_input.c`). Bei Tastatur und Controller ist Spieler 1, wer die erste
+  Figur waehlt, der andere ist Spieler 2. Liegt ein weiterer Controller daneben, zaehlt der, der die zweite Figur waehlt (sein erster Druck holt nur den Platz).
+  Bei zwei Controllern ist der zuerst verbundene Spieler 1. Faellt einer im Spiel aus, bekommt er seinen Platz beim Verbinden zurueck, bis dahin gilt fuer ihn die Tastatur.
   Fallen beide aus, wird der erste, der zurueckkommt, Spieler 1. Ganz ohne Controller hat Spieler 2 keine Steuerung.
 - Auswahl: Ist Spieler 1 mit Figur und AUTO/MANUAL fertig, kommt dieselbe Auswahl noch einmal fuer Spieler 2 (`select_control`), auch beim
   Weiterspielen nach Game Over. Oben steht, wer dran ist. Hat Spieler 2 keinen eigenen Controller oder fliegt der Autopilot, darf Spieler 1 fuer ihn druecken.
